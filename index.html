@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>BasePOM Users Guide</h1>
 <div class="details">
 <span id="revnumber">version 72-SNAPSHOT,</span>
-<span id="revdate">10/16/2026 23:40 -0700</span>
+<span id="revdate">12/16/2026 17:18 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -922,10 +922,10 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <div class="ulist">
 <ul>
 <li>
-<p>Java 17 is the minimal version for building. It is highly recommended to use the latest Java LTS version (Java 21) to execute the build process. Each of those Java versions can build project artifacts that are compatible with JDK version 7 or later.</p>
+<p>Java 21 is the minimal version for building. It is highly recommended to use the latest Java LTS version (Java 25) to execute the build process. Each of those Java versions can build project artifacts that are compatible with JDK version 8 or later.</p>
 </li>
 <li>
-<p>Apache Maven 3.9.0 is the minimal version for building. It is recommended to use the latest Apache Maven 3.x.x.</p>
+<p>Apache Maven 3.9.0 is the minimal version for building. It is recommended to use the latest Apache Maven 3.10.x.</p>
 </li>
 </ul>
 </div>
@@ -1144,7 +1144,7 @@ contain a <code>customization</code> column that gives some guidance how common 
 <div class="sect2">
 <h3 id="_setting_the_jdk_version"><a class="anchor" href="#_setting_the_jdk_version"></a><a class="link" href="#_setting_the_jdk_version">6.1. Setting the JDK version</a></h3>
 <div class="paragraph">
-<p>Basepom supports different JDK versions for running the tool chain, compiling the main and the test sources:</p>
+<p>BasePOM lets you configure the build JDK and the Java targets for main and test sources independently.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1156,32 +1156,39 @@ contain a <code>customization</code> column that gives some guidance how common 
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">project.build.systemJdk</th>
-<th class="tableblock halign-center valign-top"><code>17</code></th>
-<th class="tableblock halign-center valign-top">often</th>
-<th class="tableblock halign-center valign-top">foundation</th>
-<th class="tableblock halign-left valign-top">Minimal JDK version for running the Apache Maven tool chain</th>
+<th class="tableblock halign-left valign-top">Property Name</th>
+<th class="tableblock halign-center valign-top">Default Value</th>
+<th class="tableblock halign-center valign-top">customization</th>
+<th class="tableblock halign-center valign-top">defined in</th>
+<th class="tableblock halign-left valign-top">function</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">project.build.targetJdk</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><code>17</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">project.build.systemJdk</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>21</code></p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">often</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">foundation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Target JDK version. Source code will be compiled to this JDK version.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimum JDK version for running Maven.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">project.build.targetJdk</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>21</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">often</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock">foundation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Java release targeted by main sources.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">project.build.testJdk</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock"><code>${project.build.targetJdk}</code></p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">rarely</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">foundation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Test JDK version. Test source code will be compiled to this JDK version.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Java release targeted by test sources.</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>By default, all three values are identical.</p>
+<p>To keep producing Java 17 bytecode, set <code>project.build.targetJdk</code> to <code>17</code> and run Maven with JDK 21 or later. Test sources follow the main target unless you override <code>project.build.testJdk</code>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1227,21 +1234,21 @@ contain a <code>customization</code> column that gives some guidance how common 
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">maven.compiler.source</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><code>${project.build.targetJdk}</code> (= <code>17</code>)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>${project.build.targetJdk}</code> (= <code>21</code>)</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">rarely</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">foundation</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The source code specification used in this project.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">maven.compiler.target</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><code>${project.build.targetJdk}</code> (= <code>17</code>)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>${project.build.targetJdk}</code> (= <code>21</code>)</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">rarely</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">foundation</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The target bytecode specification used in this project.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">maven.compiler.release</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><code>${project.build.targetJdk}</code> (= <code>17</code>)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>${project.build.targetJdk}</code> (= <code>21</code>)</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">rarely</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">foundation</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The release JDK version used in this project.</p></td>
@@ -1634,7 +1641,7 @@ contain a <code>customization</code> column that gives some guidance how common 
 <td class="tableblock halign-center valign-top"><p class="tableblock"><code>0.75C</code></p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">sometimes, policy</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">foundation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Controls the number of parallel tests to run. The default is 3/4 of reported CPU cores.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum number of concurrent test JVMs. The default uses 3/4 of the reported CPU cores. Surefire requires a fork when BasePOM supplies <code>argLine</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">basepom.test.reuse-vm</p></td>
@@ -1730,7 +1737,7 @@ contain a <code>customization</code> column that gives some guidance how common 
 <td class="tableblock halign-center valign-top"><p class="tableblock"><code>0.5C</code></p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">sometimes, policy</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">foundation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Controls the number of parallel tests to run. Default is 1/2 the number of reported CPU cores.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Controls the number of concurrent Failsafe JVMs and Invoker threads. The default uses 1/2 of the reported CPU cores. Failsafe requires a fork when BasePOM supplies <code>argLine</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">basepom.it.timeout</p></td>
@@ -3462,6 +3469,9 @@ The <code>oss</code> BasePOM also adds the following goals to the lifecycle:</p>
 <div class="sect2">
 <h3 id="_unit_and_integration_tests_and_code_coverage"><a class="anchor" href="#_unit_and_integration_tests_and_code_coverage"></a><a class="link" href="#_unit_and_integration_tests_and_code_coverage">12.1. Unit and integration tests and code coverage</a></h3>
 <div class="paragraph">
+<p>Surefire and Failsafe 3.7.0 fail when tests run with <code>forkCount=0</code> and a nonempty <code>argLine</code>. Tests running inside Maven&#8217;s JVM cannot apply those options. BasePOM sets the heap size and file encoding in <code>argLine</code> even when coverage is disabled, so keep the default fork counts or set them to <code>1</code> to run one test JVM at a time.</p>
+</div>
+<div class="paragraph">
 <p>The interaction between the <code>surefire</code>, <code>failsafe</code> and <code>invoker</code> plugin and the respective code coverage plugin (jacoco) is through an agent specification that modifies the command line for test invocation.</p>
 </div>
 <div class="paragraph">
@@ -3911,7 +3921,7 @@ The <code>oss</code> BasePOM also adds the following goals to the lifecycle:</p>
 <div id="footer">
 <div id="footer-text">
 Version 72-SNAPSHOT<br>
-Last updated 10/16/2026 23:40 -0700
+Last updated 12/16/2026 17:18 -0800
 </div>
 </div>
 </body>
