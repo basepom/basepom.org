@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>BasePOM Users Guide</h1>
 <div class="details">
 <span id="revnumber">version 72-SNAPSHOT,</span>
-<span id="revdate">12/16/2026 17:18 -0800</span>
+<span id="revdate">12/16/2026 22:54 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -1371,10 +1371,10 @@ contain a <code>customization</code> column that gives some guidance how common 
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">basepom.compiler.use-incremental-compilation</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">false</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>true</code></p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">sometimes</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">foundation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">If a language compiler supports incremental compilation, it should use this property for control. The compiler plugin supports this flag.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Recompile all sources in the module when the Maven Compiler Plugin detects a change to a source file or dependency.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1677,7 +1677,10 @@ contain a <code>customization</code> column that gives some guidance how common 
 <div class="sect3">
 <h4 id="_integration_tests"><a class="anchor" href="#_integration_tests"></a><a class="link" href="#_integration_tests">6.4.5. Integration Tests</a></h4>
 <div class="paragraph">
-<p>Apache Maven supports multiple plugins for integration tests. BasePOM supports the <code>failsafe</code> and the <code>invoker</code> plugin for integration tests.</p>
+<p>BasePOM expects unit tests in <code>src/test/java</code> and integration tests as separate Maven projects under <code>src/it</code>. Give each integration test its own POM, for example <code>src/it/basic/pom.xml</code>. The Maven Invoker Plugin runs these projects during <code>mvn verify</code> using <code>src/it/settings.xml</code>. If no custom settings are needed, the file can contain just <code>&lt;settings/&gt;</code>.</p>
+</div>
+<div class="paragraph">
+<p>BasePOM does not support <code>*IT.java</code> integration tests in <code>src/test/java</code>. BasePOM provides default settings for Failsafe, but projects using this layout must configure test execution and coverage collection themselves.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -3072,6 +3075,9 @@ the group properties <code>basepom.check.skip|fail-basic</code> and <code>basepo
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p>The Maven Invoker Plugin&#8217;s <code>report</code> goal has no <code>skip</code> parameter. Setting <code>basepom.it.skip=true</code> skips test execution, but the site can still include results from an earlier build.</p>
+</div>
 </div>
 </div>
 </div>
@@ -3756,13 +3762,6 @@ The <code>oss</code> BasePOM also adds the following goals to the lifecycle:</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Skip test report generation.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">basepom.site.it.skip</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><code>${basepom.it.skip}</code></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">rarely</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">oss</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Skip integration test report generation.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">basepom.site.skip-checkstyle</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock"><code>${basepom.check.skip-checkstyle}</code></p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">rarely</p></td>
@@ -3921,7 +3920,7 @@ The <code>oss</code> BasePOM also adds the following goals to the lifecycle:</p>
 <div id="footer">
 <div id="footer-text">
 Version 72-SNAPSHOT<br>
-Last updated 12/16/2026 17:18 -0800
+Last updated 12/16/2026 22:54 -0800
 </div>
 </div>
 </body>
